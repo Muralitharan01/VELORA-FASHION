@@ -426,7 +426,7 @@ CREATE TABLE `otps` (
   `attempts` int(11) NOT NULL DEFAULT '0',
   `resend_count` int(11) NOT NULL DEFAULT '0',
   `last_sent_at` timestamp NULL DEFAULT NULL,
-  `expires_at` timestamp NOT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
   `verified_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

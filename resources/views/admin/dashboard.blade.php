@@ -3,155 +3,233 @@
 @section('title', 'Enterprise Dashboard | Velora ERP')
 
 @section('content')
+<!-- Welcome Header -->
+<div class="row mb-5 align-items-center">
+    <div class="col-md-8">
+        <span class="text-gold font-heading uppercase fs-8 tracking-widest fw-semibold mb-1 d-inline-block">System Overview</span>
+        <h1 class="font-heading fw-bold mb-1 text-dark uppercase tracking-wider fs-3">Enterprise Dashboard</h1>
+        <p class="text-muted mb-0 fs-7">Real-time inventory levels, premium order tracking, and sales analytics.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <span class="fs-9 uppercase tracking-widest text-dark border border-gold bg-gold-light px-3 py-2 rounded-1 fw-bold">
+            Live ERP Session
+        </span>
+    </div>
+</div>
+
 <!-- Stats Counter Cards -->
-<div class="row g-4 mb-4">
+<div class="row g-4 mb-5">
     <!-- Total Sales -->
     <div class="col-lg-3 col-sm-6">
-        <div class="card border-0 shadow-sm p-3.5 rounded-3 bg-white h-100">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase fw-semibold tracking-wider">Total Sales</span>
-                    <h3 class="font-heading fw-bold mt-1 mb-0 text-dark">₹{{ number_format($stats['total_revenue'] ?? 0, 2) }}</h3>
+                    <h3 class="font-heading fw-bold mt-2 mb-0 text-dark fs-4">₹{{ number_format($stats['total_sales'] ?? 0, 2) }}</h3>
                 </div>
-                <div class="bg-success-subtle text-success p-2.5 rounded-circle fs-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                <div class="bg-gold-light text-gold p-3 rounded-circle fs-5 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
                     <i class="bi bi-wallet2"></i>
                 </div>
+            </div>
+            <div class="mt-3 fs-9 text-muted uppercase tracking-wider">
+                Today: <strong class="text-dark">₹{{ number_format($stats['today_revenue'] ?? 0, 2) }}</strong>
             </div>
         </div>
     </div>
     
     <!-- Total Orders -->
     <div class="col-lg-3 col-sm-6">
-        <div class="card border-0 shadow-sm p-3.5 rounded-3 bg-white h-100">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase fw-semibold tracking-wider">Total Orders</span>
-                    <h3 class="font-heading fw-bold mt-1 mb-0 text-dark">{{ $stats['total_orders'] ?? 0 }}</h3>
+                    <h3 class="font-heading fw-bold mt-2 mb-0 text-dark fs-4">{{ $stats['total_orders'] ?? 0 }}</h3>
                 </div>
-                <div class="bg-primary-subtle text-primary p-2.5 rounded-circle fs-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                <div class="bg-gold-light text-gold p-3 rounded-circle fs-5 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
                     <i class="bi bi-cart3"></i>
                 </div>
+            </div>
+            <div class="mt-3 fs-9 text-muted uppercase tracking-wider">
+                Today: <strong class="text-dark">{{ $stats['today_orders'] ?? 0 }} Orders</strong>
             </div>
         </div>
     </div>
 
     <!-- Active Customers -->
     <div class="col-lg-3 col-sm-6">
-        <div class="card border-0 shadow-sm p-3.5 rounded-3 bg-white h-100">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase fw-semibold tracking-wider">Total Customers</span>
-                    <h3 class="font-heading fw-bold mt-1 mb-0 text-dark">{{ $stats['total_customers'] ?? 0 }}</h3>
+                    <h3 class="font-heading fw-bold mt-2 mb-0 text-dark fs-4">{{ $stats['total_customers'] ?? 0 }}</h3>
                 </div>
-                <div class="bg-info-subtle text-info p-2.5 rounded-circle fs-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                <div class="bg-gold-light text-gold p-3 rounded-circle fs-5 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
                     <i class="bi bi-people"></i>
                 </div>
+            </div>
+            <div class="mt-3 fs-9 text-muted uppercase tracking-wider">
+                Active Buyers in DB
             </div>
         </div>
     </div>
 
     <!-- Pending Returns -->
     <div class="col-lg-3 col-sm-6">
-        <div class="card border-0 shadow-sm p-3.5 rounded-3 bg-white h-100">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase fw-semibold tracking-wider">Pending Returns</span>
-                    <h3 class="font-heading fw-bold mt-1 mb-0 text-danger">{{ $stats['pending_returns'] ?? 0 }}</h3>
+                    <h3 class="font-heading fw-bold mt-2 mb-0 text-danger fs-4">{{ $stats['pending_returns'] ?? 0 }}</h3>
                 </div>
-                <div class="bg-danger-subtle text-danger p-2.5 rounded-circle fs-4 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                <div class="bg-warning-subtle text-warning p-3 rounded-circle fs-5 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
                     <i class="bi bi-arrow-counterclockwise"></i>
                 </div>
+            </div>
+            <div class="mt-3 fs-9 text-muted uppercase tracking-wider">
+                Needs Immediate Action
             </div>
         </div>
     </div>
 </div>
 
-<!-- Secondary Stats Counters -->
-<div class="row g-4 mb-4">
+<!-- Secondary Quick Action Stats -->
+<div class="row g-4 mb-5">
     <!-- Products In Catalog -->
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm p-3 rounded-3 bg-white d-flex flex-row align-items-center justify-content-between">
+        <div class="card border-0 shadow-sm p-3 rounded-3 bg-white d-flex flex-row align-items-center justify-content-between" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex align-items-center gap-3">
-                <div class="bg-light p-2.5 rounded text-dark fs-5"><i class="bi bi-box-seam"></i></div>
+                <div class="bg-light p-2.5 rounded text-dark fs-5"><i class="bi bi-box-seam text-gold"></i></div>
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase d-block">Catalog Products</span>
-                    <strong class="fs-6 text-dark font-heading">{{ $stats['total_products'] ?? 0 }} SKU</strong>
+                    <strong class="fs-7 text-dark font-heading">{{ $stats['total_products'] ?? 0 }} SKU</strong>
                 </div>
             </div>
-            <a href="{{ route('admin.products') }}" class="btn btn-outline-dark btn-sm rounded-pill fs-8 font-heading px-3">Manage</a>
+            <a href="{{ route('admin.products') }}" class="btn btn-gold rounded-pill fs-8 font-heading px-3 py-1.5">Manage</a>
         </div>
     </div>
     
     <!-- Pending Product Reviews -->
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm p-3 rounded-3 bg-white d-flex flex-row align-items-center justify-content-between">
+        <div class="card border-0 shadow-sm p-3 rounded-3 bg-white d-flex flex-row align-items-center justify-content-between" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex align-items-center gap-3">
-                <div class="bg-light p-2.5 rounded text-dark fs-5"><i class="bi bi-star"></i></div>
+                <div class="bg-light p-2.5 rounded text-dark fs-5"><i class="bi bi-star text-gold"></i></div>
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase d-block">Pending Reviews</span>
-                    <strong class="fs-6 text-dark font-heading">{{ $stats['pending_reviews'] ?? 0 }} Approval</strong>
+                    <strong class="fs-7 text-dark font-heading">{{ $stats['pending_reviews'] ?? 0 }} Approval</strong>
                 </div>
             </div>
-            <a href="{{ route('admin.reviews') }}" class="btn btn-outline-dark btn-sm rounded-pill fs-8 font-heading px-3">Review</a>
+            <a href="{{ route('admin.reviews') }}" class="btn btn-gold rounded-pill fs-8 font-heading px-3 py-1.5">Review</a>
         </div>
     </div>
 
     <!-- Low Stock Alerts -->
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm p-3 rounded-3 bg-white d-flex flex-row align-items-center justify-content-between">
+        <div class="card border-0 shadow-sm p-3 rounded-3 bg-white d-flex flex-row align-items-center justify-content-between" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex align-items-center gap-3">
                 <div class="bg-warning-subtle p-2.5 rounded text-warning fs-5"><i class="bi bi-exclamation-triangle"></i></div>
                 <div>
                     <span class="text-muted fs-8 font-heading uppercase d-block">Low Stock Items</span>
-                    <strong class="fs-6 text-danger font-heading">{{ $stats['low_stock_count'] ?? 0 }} Items</strong>
+                    <strong class="fs-7 text-danger font-heading">{{ $stats['low_stock_count'] ?? 0 }} Items</strong>
                 </div>
             </div>
-            <a href="{{ route('admin.products') }}" class="btn btn-outline-dark btn-sm rounded-pill fs-8 font-heading px-3">Replenish</a>
+            <a href="{{ route('admin.products') }}" class="btn btn-outline-danger btn-sm rounded-pill fs-8 font-heading px-3 py-1.5">Replenish</a>
         </div>
     </div>
 </div>
 
+<!-- Dynamic Charts & Analytics Visualization -->
+<div class="row g-4 mb-5">
+    <!-- Sales Area Chart -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 class="font-heading fw-bold mb-1 text-dark uppercase tracking-wider fs-6">Revenue & Sales Trends</h5>
+                    <p class="text-muted fs-8 mb-0">Daily performance statistics collected over the last 30 days.</p>
+                </div>
+            </div>
+            <div style="height: 320px; position: relative;">
+                <canvas id="salesTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Distribution Doughnut Chart -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
+            <div class="mb-4">
+                <h5 class="font-heading fw-bold mb-1 text-dark uppercase tracking-wider fs-6">Order Status Share</h5>
+                <p class="text-muted fs-8 mb-0">Proportion of orders by shipment state.</p>
+            </div>
+            <div style="height: 250px; position: relative;" class="d-flex justify-content-center align-items-center">
+                <canvas id="orderStatusChart"></canvas>
+            </div>
+            <div class="d-flex justify-content-around mt-4 pt-2 border-top fs-8 font-heading uppercase text-center text-muted">
+                <div>
+                    <span class="d-block text-success fw-bold">{{ $stats['delivered_orders'] ?? 0 }}</span>
+                    <span>Delivered</span>
+                </div>
+                <div>
+                    <span class="d-block text-warning fw-bold">{{ $stats['pending_orders'] ?? 0 }}</span>
+                    <span>Pending</span>
+                </div>
+                <div>
+                    <span class="d-block text-danger fw-bold">{{ $stats['cancelled_orders'] ?? 0 }}</span>
+                    <span>Cancelled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tables & Grid -->
 <div class="row g-4">
     <!-- Recent Orders Table -->
     <div class="col-lg-8">
-        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100">
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h5 class="font-heading fw-bold mb-0">Recent Orders</h5>
-                <a href="{{ route('admin.orders') }}" class="btn btn-outline-dark btn-sm rounded-pill font-heading fs-8 px-3">View All</a>
+                <h5 class="font-heading fw-bold mb-0 uppercase tracking-wider fs-6">Recent Orders</h5>
+                <a href="{{ route('admin.orders') }}" class="btn btn-gold rounded-pill font-heading fs-8 px-4 py-2">View All</a>
             </div>
 
             @if($recentOrders->count() == 0)
-                <p class="text-muted fs-7">No orders logged in the database yet.</p>
+                <div class="text-center py-4">
+                    <p class="text-muted fs-7 mb-0">No orders logged in the database yet.</p>
+                </div>
             @else
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle fs-7">
+                    <table class="table align-middle fs-7 text-dark">
                         <thead>
-                            <tr class="bg-light">
-                                <th>Order #</th>
-                                <th>Customer</th>
-                                <th>Method</th>
-                                <th>Status</th>
-                                <th>Total</th>
-                                <th>Date</th>
+                            <tr class="bg-light font-heading uppercase fs-8 tracking-wider">
+                                <th class="py-3 px-3">Order #</th>
+                                <th class="py-3">Customer</th>
+                                <th class="py-3">Method</th>
+                                <th class="py-3">Status</th>
+                                <th class="py-3">Total</th>
+                                <th class="py-3 text-end px-3">Date</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($recentOrders as $order)
-                                <tr>
-                                    <td>
-                                        <a href="{{ route('admin.orders.detail', $order->order_number) }}" class="text-decoration-none text-primary fw-bold">
+                                <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                    <td class="py-3 px-3">
+                                        <a href="{{ route('admin.orders.detail', $order->order_number) }}" class="text-decoration-none text-gold fw-bold">
                                             #{{ $order->order_number }}
                                         </a>
                                     </td>
-                                    <td>{{ $order->user->name ?? 'Guest' }}</td>
-                                    <td class="text-uppercase">{{ $order->payment_method }}</td>
-                                    <td>
-                                        <span class="badge bg-{{ $order->status === 'delivered' ? 'success' : ($order->status === 'cancelled' ? 'danger' : 'warning') }} fs-9 font-heading uppercase">
-                                            {{ $order->status }}
-                                        </span>
+                                    <td class="py-3 fw-semibold">{{ $order->user->name ?? 'Guest' }}</td>
+                                    <td class="py-3 text-uppercase"><span class="badge border bg-white text-muted fs-9 px-2 py-1">{{ $order->payment_method }}</span></td>
+                                    <td class="py-3">
+                                        @if($order->status === 'delivered')
+                                            <span class="badge bg-success text-white px-3 py-1.5 rounded-pill font-heading uppercase fs-9 fw-semibold">{{ $order->status }}</span>
+                                        @elseif($order->status === 'cancelled')
+                                            <span class="badge bg-danger text-white px-3 py-1.5 rounded-pill font-heading uppercase fs-9 fw-semibold">{{ $order->status }}</span>
+                                        @else
+                                            <span class="badge bg-gold text-dark px-3 py-1.5 rounded-pill font-heading uppercase fs-9 fw-semibold">{{ $order->status }}</span>
+                                        @endif
                                     </td>
-                                    <td class="fw-bold">₹{{ number_format($order->total, 2) }}</td>
-                                    <td>{{ $order->created_at->format('d M, Y') }}</td>
+                                    <td class="py-3 fw-bold">₹{{ number_format($order->total, 2) }}</td>
+                                    <td class="py-3 text-end px-3 text-muted fs-8">{{ $order->created_at->format('d M, Y') }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -163,33 +241,180 @@
 
     <!-- Low Stock Alert Grid -->
     <div class="col-lg-4">
-        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100">
-            <h5 class="font-heading fw-bold mb-4 text-danger"><i class="bi bi-exclamation-octagon me-2"></i>Low Stock Items</h5>
+        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white h-100" style="border: 1px solid var(--color-border-light) !important;">
+            <h5 class="font-heading fw-bold mb-4 text-danger uppercase tracking-wider fs-6"><i class="bi bi-exclamation-octagon me-2"></i>Low Stock Alert</h5>
             
             @if($lowStockProducts->count() == 0)
-                <div class="alert alert-success fs-7 py-3 m-0">
+                <div class="alert alert-success fs-7 py-3 m-0 rounded-2 border-0 bg-success-subtle text-success">
                     <i class="bi bi-check-circle-fill me-2"></i>All items are adequately stocked!
                 </div>
             @else
                 <div class="d-flex flex-column gap-3">
                     @foreach($lowStockProducts as $prod)
                         <div class="d-flex align-items-center justify-content-between border-bottom pb-2.5">
-                            <div class="d-flex align-items-center gap-2">
-                                <img src="{{ $prod->thumbnail ?? 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=50&q=80' }}" class="rounded shadow-sm" style="width: 40px; aspect-ratio: 3/4; object-fit: cover;" alt="">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-light rounded p-1 border shadow-xs" style="width: 40px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <img src="{{ $prod->thumbnail ?? 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=50&q=80' }}" class="rounded" style="max-width: 100%; max-height: 100%; object-fit: cover;" alt="">
+                                </div>
                                 <div>
-                                    <h6 class="font-heading fw-bold mb-0 text-truncate" style="max-width: 140px;" title="{{ $prod->name }}">{{ $prod->name }}</h6>
+                                    <h6 class="font-heading fw-bold mb-0 text-truncate text-dark fs-7" style="max-width: 140px;" title="{{ $prod->name }}">{{ $prod->name }}</h6>
                                     <span class="text-muted fs-8 font-heading">SKU: {{ $prod->sku }}</span>
                                 </div>
                             </div>
-                            <span class="badge bg-danger fs-8 font-heading">{{ $prod->stock }} left</span>
+                            <span class="badge bg-danger fs-8 font-heading px-2 py-1.5">{{ $prod->stock }} left</span>
                         </div>
                     @endforeach
                 </div>
-                <div class="mt-4 text-center">
-                    <a href="{{ route('admin.products') }}" class="btn btn-outline-danger btn-sm rounded-pill font-heading fs-8 px-4 w-100">Replenish Inventory</a>
+                <div class="mt-4">
+                    <a href="{{ route('admin.products') }}" class="btn btn-outline-danger btn-sm rounded-pill font-heading fs-8 px-4 w-100 py-2">Replenish Inventory</a>
                 </div>
             @endif
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script>
+$(document).ready(function() {
+    // Fetch Chart Data from API
+    $.ajax({
+        url: '/api/admin/dashboard',
+        method: 'GET',
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+            'Authorization': 'Bearer ' + localStorage.getItem('admin_token') // For API requests if token auth is used
+        },
+        success: function(data) {
+            initSalesTrendChart(data.sales_data || []);
+            initOrderStatusChart(data.stats);
+        },
+        error: function() {
+            // Fallback empty setups
+            initSalesTrendChart([]);
+            initOrderStatusChart({
+                delivered_orders: {{ $stats['delivered_orders'] ?? 0 }},
+                pending_orders: {{ $stats['pending_orders'] ?? 0 }},
+                cancelled_orders: {{ $stats['cancelled_orders'] ?? 0 }}
+            });
+        }
+    });
+
+    function initOrderStatusChart(stats) {
+        const ctx = document.getElementById('orderStatusChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Delivered', 'Pending', 'Cancelled'],
+                datasets: [{
+                    data: [
+                        stats.delivered_orders || 0,
+                        stats.pending_orders || 0,
+                        stats.cancelled_orders || 0
+                    ],
+                    backgroundColor: [
+                        '#86efac', // Success light green
+                        '#c5a880', // Champagne Gold
+                        '#fca5a5'  // Cancelled light red
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                cutout: '75%'
+            }
+        });
+    }
+
+    function initSalesTrendChart(salesData) {
+        const ctx = document.getElementById('salesTrendChart').getContext('2d');
+        
+        // Formulate labels and points
+        let labels = [];
+        let points = [];
+        
+        if (salesData.length > 0) {
+            salesData.forEach(function(item) {
+                const date = new Date(item.date);
+                labels.push(date.toLocaleDateString('en-US', { day: 'numeric', month: 'short' }));
+                points.push(parseFloat(item.revenue));
+            });
+        } else {
+            // Mock entries if database is empty for display
+            labels = ['1 Jun', '5 Jun', '10 Jun', '15 Jun', '20 Jun', '21 Jun'];
+            points = [12000, 19000, 15000, 25000, 22000, 30000];
+        }
+
+        // Gradient Fill Setup
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(197, 168, 128, 0.4)');
+        gradient.addColorStop(1, 'rgba(253, 251, 247, 0.05)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Revenue',
+                    data: points,
+                    borderColor: '#c5a880',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#0D0D0D',
+                    pointBorderColor: '#c5a880',
+                    pointHoverRadius: 6,
+                    pointRadius: 4,
+                    fill: true,
+                    backgroundColor: gradient,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: {
+                            color: '#f3f1ed'
+                        },
+                        ticks: {
+                            color: '#767676',
+                            font: {
+                                family: 'Inter',
+                                size: 10
+                            },
+                            callback: function(value) {
+                                return '₹' + value;
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#767676',
+                            font: {
+                                family: 'Inter',
+                                size: 10
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
 @endsection

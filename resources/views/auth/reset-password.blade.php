@@ -3,27 +3,28 @@
 @section('title', 'Choose New Password | Velora')
 
 @section('content')
-<section class="py-5 bg-light" ng-controller="ResetPasswordController">
+<section class="py-5 bg-secondary d-flex align-items-center justify-content-center" style="min-height: 80vh;" ng-controller="ResetPasswordController">
     <div class="container py-4">
         <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-5">
-                <div class="card border-0 shadow-sm p-4.5 rounded-3 bg-white">
+            <div class="col-md-6 col-lg-5 col-12">
+                <div class="auth-glass-card shadow-sm mx-auto">
                     
                     <div class="text-center mb-4">
-                        <span class="text-gold font-heading fw-bold tracking-widest text-uppercase">Reset Password</span>
-                        <h2 class="font-heading fw-bold mt-1 text-dark uppercase">New Password</h2>
-                        <p class="text-muted fs-8 mt-2 font-heading">Choose a new password for account phone: <strong>@{{ phone }}</strong></p>
+                        <span class="text-gold font-heading fw-bold tracking-widest text-uppercase fs-8">Reset Password</span>
+                        <h3 class="font-heading fw-bold mt-1 text-dark uppercase tracking-wide">New Password</h3>
+                        <p class="text-muted fs-8 mt-2 font-body">Choose a new secure password for account phone: <strong ng-bind="phone" class="text-dark"></strong></p>
+                        <div class="bg-gold mx-auto mt-2" style="width: 40px; height: 2px;"></div>
                     </div>
 
-                    <form ng-submit="submitReset()">
+                    <form ng-submit="submitReset()" class="fade-in-up">
                         <div class="mb-3">
-                            <label class="form-label fs-8 fw-semibold font-heading uppercase text-muted mb-1">New Password</label>
-                            <input type="password" class="form-control font-heading fs-7" placeholder="Enter new password" ng-model="resetData.password" required minlength="8">
+                            <label class="form-label-premium">New Password</label>
+                            <input type="password" class="form-control form-control-premium" placeholder="Enter new password" ng-model="resetData.password" required minlength="8">
                         </div>
                         
                         <div class="mb-4">
-                            <label class="form-label fs-8 fw-semibold font-heading uppercase text-muted mb-1">Confirm New Password</label>
-                            <input type="password" class="form-control font-heading fs-7" placeholder="Confirm new password" ng-model="resetData.password_confirmation" required minlength="8">
+                            <label class="form-label-premium">Confirm New Password</label>
+                            <input type="password" class="form-control form-control-premium" placeholder="Confirm new password" ng-model="resetData.password_confirmation" required minlength="8">
                         </div>
 
                         <button type="submit" class="btn btn-gold btn-lg w-100 rounded-pill py-2.5 font-heading fw-bold uppercase letter-spacing-1 fs-7 shadow-sm">

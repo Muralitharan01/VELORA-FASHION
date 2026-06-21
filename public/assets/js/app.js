@@ -526,14 +526,36 @@ app.controller('AccountController', ['$scope', '$http', '$window', function($sco
 /**
  * Authentication Controller
  */
-app.controller('AuthController', ['$scope', '$http', '$window', function($scope, $http, $window) {
+app.controller('AuthController', ['$scope', '$http', '$window', '$interval', function($scope, $http, $window, $interval) {
     $scope.loginType = 'password'; // password or otp
     $scope.phoneForOtp = '';
     $scope.otpCode = '';
     $scope.otpSent = false;
+    $scope.countdown = 0;
     
     $scope.credentials = { email: '', password: '' };
     $scope.regData = { name: '', phone: '', email: '', password: '', otp: '' };
+
+    let countdownInterval = null;
+    $scope.startOtpCountdown = function() {
+        $scope.countdown = 60;
+        if (countdownInterval) {
+            $interval.cancel(countdownInterval);
+        }
+        countdownInterval = $interval(function() {
+            if ($scope.countdown > 0) {
+                $scope.countdown--;
+            } else {
+                $interval.cancel(countdownInterval);
+            }
+        }, 1000);
+    };
+
+    $scope.$on('$destroy', function() {
+        if (countdownInterval) {
+            $interval.cancel(countdownInterval);
+        }
+    });
 
     $scope.submitLogin = function() {
         $scope.$parent.isLoading = true;
@@ -560,6 +582,7 @@ app.controller('AuthController', ['$scope', '$http', '$window', function($scope,
         $http.post('/api/auth/otp/send', { phone: $scope.phoneForOtp, action: 'login' })
             .then(function() {
                 $scope.otpSent = true;
+                $scope.startOtpCountdown();
                 $scope.showAlert('OTP sent to your phone number.', 'success');
             })
             .catch(function(err) {
@@ -594,6 +617,7 @@ app.controller('AuthController', ['$scope', '$http', '$window', function($scope,
         $http.post('/api/auth/otp/send', { phone: $scope.regData.phone, action: 'register' })
             .then(function() {
                 $scope.otpSent = true;
+                $scope.startOtpCountdown();
                 $scope.showAlert('OTP sent successfully.', 'success');
             })
             .catch(function(err) {

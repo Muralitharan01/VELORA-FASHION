@@ -19,11 +19,14 @@ class ReportController extends Controller
     public function sales(Request $request): JsonResponse
     {
         $request->validate([
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
         ]);
 
-        $data = $this->orderRepository->getSalesReport($request->start_date, $request->end_date);
+        $startDate = $request->input('start_date', now()->subDays(30)->toDateString());
+        $endDate = $request->input('end_date', now()->toDateString());
+
+        $data = $this->orderRepository->getSalesReport($startDate, $endDate);
         return response()->json($data);
     }
 

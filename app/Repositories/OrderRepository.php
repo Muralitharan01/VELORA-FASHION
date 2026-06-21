@@ -25,7 +25,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
 
     public function getForUser(int $userId, int $perPage = 10): LengthAwarePaginator
     {
-        return Order::with(['items'])
+        return Order::with(['items', 'timelines'])
             ->where('user_id', $userId)
             ->latest()
             ->paginate($perPage);
