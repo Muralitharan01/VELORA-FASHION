@@ -5,7 +5,7 @@ namespace App\Contracts\Repositories;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Collection;
 
-interface CategoryRepositoryInterface
+interface CategoryRepositoryInterface extends BaseRepositoryInterface
 {
     public function findBySlug(string $slug): ?Category;
     public function getActiveParents(): Collection;

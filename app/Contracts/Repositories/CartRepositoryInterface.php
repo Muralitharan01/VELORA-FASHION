@@ -4,7 +4,7 @@ namespace App\Contracts\Repositories;
 
 use App\Models\Cart;
 
-interface CartRepositoryInterface
+interface CartRepositoryInterface extends BaseRepositoryInterface
 {
     public function findOrCreate(?int $userId, ?string $sessionId): Cart;
     public function addItem(Cart $cart, int $productId, ?int $variantId, int $quantity, float $price): void;

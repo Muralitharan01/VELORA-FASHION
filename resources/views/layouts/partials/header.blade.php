@@ -36,6 +36,14 @@
 
             <!-- Collapsible Menu -->
             <div class="collapse navbar-collapse" id="veloraNavbar">
+                <!-- Mobile Search Bar -->
+                <form action="{{ route('shop') }}" method="GET" class="position-relative d-flex align-items-center d-lg-none mb-3 mt-3 w-100">
+                    <input type="text" name="search" class="form-search-input py-2 px-3 pe-5 border rounded-pill fs-8 font-heading text-dark w-100" placeholder="Search premium leggings..." style="border-color: var(--color-border-light);">
+                    <button type="submit" class="position-absolute end-0 border-0 bg-transparent pe-3 py-2 text-muted hover-gold" style="top: 0; right: 0;">
+                        <i class="bi bi-search fs-7" style="color: var(--color-primary);"></i>
+                    </button>
+                </form>
+
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 gap-lg-4 font-heading fw-bold py-3 py-lg-0 uppercase fs-8 tracking-wider">
                     <li class="nav-item">
                         <a class="nav-link {{ Route::is('home') ? 'active text-gold border-bottom border-2 border-gold' : 'text-dark' }}" href="{{ route('home') }}" style="color: var(--color-text-dark);">Home</a>
@@ -86,7 +94,7 @@
                             </div>
                         </div>
                     </li>
-
+ 
                     <li class="nav-item">
                         <a class="nav-link text-dark {{ Route::is('faq') ? 'active text-gold' : '' }}" href="{{ route('faq') }}" style="color: var(--color-text-dark);">FAQ</a>
                     </li>
@@ -94,6 +102,24 @@
                         <a class="nav-link text-dark {{ Route::is('shipping') ? 'active text-gold' : '' }}" href="{{ route('shipping') }}" style="color: var(--color-text-dark);">Shipping Policy</a>
                     </li>
                 </ul>
+ 
+                <!-- Mobile Auth Options -->
+                <div class="d-lg-none mt-3 border-top pt-3 w-100 pb-3">
+                    @auth
+                        <div class="d-flex flex-column gap-2">
+                            <a class="btn btn-outline-gold rounded-pill w-100 text-center py-2 fs-8 font-heading" href="{{ route('account') }}">
+                                <i class="bi bi-person me-2"></i>My Profile
+                            </a>
+                            <button class="btn btn-gold rounded-pill w-100 py-2 fs-8 font-heading" ng-click="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </button>
+                        </div>
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn-gold rounded-pill w-100 py-2.5 font-heading fs-8 fw-bold uppercase letter-spacing-1 shadow-xs text-center text-decoration-none">
+                            Login / Register
+                        </a>
+                    @endauth
+                </div>
 
                 <!-- Desktop Search, Wishlist, Cart & Profile -->
                 <div class="d-none d-lg-flex align-items-center gap-4">
@@ -105,23 +131,23 @@
                             <i class="bi bi-search fs-7" style="color: var(--color-primary);"></i>
                         </button>
                     </form>
-
+ 
                     <!-- Order Tracking Link -->
                     <a href="{{ Auth::check() ? route('account') . '#orders' : route('login') }}" class="hover-gold" title="Track Order" style="color: var(--color-primary);">
                         <i class="bi bi-truck fs-4"></i>
                     </a>
-
+ 
                     <!-- Wishlist Icon -->
                     <a href="{{ route('wishlist') }}" class="hover-gold" title="Wishlist" style="color: var(--color-primary);">
                         <i class="bi bi-heart fs-4"></i>
                     </a>
-
+ 
                     <!-- Cart Icon -->
                     <a href="{{ route('cart') }}" class="position-relative hover-gold" title="Cart" style="color: var(--color-primary);">
                         <i class="bi bi-bag fs-4"></i>
                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-gold text-white fs-9 px-1" ng-bind="cartCount" ng-show="cartCount > 0" ng-cloak style="background-color: var(--color-gold) !important; color: #fff !important;"></span>
                     </a>
-
+ 
                     <!-- Auth Dropdown / Login -->
                     <div class="dropdown">
                         @auth
@@ -135,7 +161,7 @@
                                 <li><a class="dropdown-item py-2 fs-8 font-heading" href="{{ route('wishlist') }}"><i class="bi bi-heart me-2 text-gold"></i>My Wishlist</a></li>
                                 <li><hr class="dropdown-divider" style="border-color: var(--color-border-light);"></li>
                                 <li>
-                                    <button class="dropdown-item py-2 text-danger fs-8 font-heading fw-bold" ng-click="logout()">
+                                     <button class="dropdown-item py-2 text-danger fs-8 font-heading fw-bold" ng-click="logout()">
                                         <i class="bi bi-box-arrow-right me-2"></i>Logout
                                     </button>
                                 </li>
