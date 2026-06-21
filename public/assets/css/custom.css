@@ -1,0 +1,324 @@
+/* Velora Premium Brand CSS Stylesheet */
+
+:root {
+    --color-primary: #111111;
+    --color-secondary: #f8f9fa;
+    --color-gold: #c5a880;
+    --color-gold-hover: #b3946a;
+    --color-text-dark: #212529;
+    --color-text-muted: #6c757d;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --glass-background: rgba(255, 255, 255, 0.85);
+    --glass-blur: blur(10px);
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-dark);
+    background-color: #ffffff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Helper Utilities */
+.text-gold {
+    color: var(--color-gold) !important;
+}
+.bg-gold {
+    background-color: var(--color-gold) !important;
+}
+.bg-dark-gray {
+    background-color: #1a1a1a !important;
+}
+.hover-gold:hover {
+    color: var(--color-gold) !important;
+}
+.hover-white:hover {
+    color: #ffffff !important;
+}
+.letter-spacing-1 {
+    letter-spacing: 0.1em;
+}
+.uppercase {
+    text-transform: uppercase;
+}
+.tracking-widest {
+    letter-spacing: 0.2em;
+}
+.tracking-wider {
+    letter-spacing: 0.1em;
+}
+.fs-7 {
+    font-size: 0.875rem;
+}
+.fs-8 {
+    font-size: 0.75rem;
+}
+.fs-9 {
+    font-size: 0.65rem;
+}
+.btn-gold {
+    background-color: var(--color-gold);
+    color: #111111;
+    border: 1px solid var(--color-gold);
+    transition: all 0.3s ease;
+}
+.btn-gold:hover {
+    background-color: var(--color-gold-hover);
+    border-color: var(--color-gold-hover);
+    color: #ffffff;
+}
+
+/* Glassmorphism Header */
+header.sticky-top {
+    background: var(--glass-background) !important;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Search bar styling */
+.form-search-input {
+    width: 220px;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    border-color: #e2e8f0;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.form-search-input:focus {
+    width: 280px;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.25);
+}
+
+/* Loader Styles */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+/* AngularJS ng-cloak hiding element jumpiness */
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+    display: none !important;
+}
+
+/* Hero Section */
+.hero-banner {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+    z-index: 1;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Category Card */
+.category-card {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+}
+.category-card img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.category-card:hover img {
+    transform: scale(1.08);
+}
+.category-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(360deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 60%);
+    display: flex;
+    flex-column: column;
+    justify-content: flex-end;
+    padding: 24px;
+    color: white;
+}
+
+/* Product Card */
+.product-card {
+    background: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    height: 100%;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+.product-card-img-wrapper {
+    position: relative;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+}
+.product-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.product-card:hover .product-card-img-wrapper img {
+    transform: scale(1.04);
+}
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+.wishlist-btn-absolute {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    background: white;
+    border: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.wishlist-btn-absolute:hover {
+    transform: scale(1.1);
+}
+.wishlist-btn-absolute.active i {
+    color: #e11d48;
+}
+
+/* Sidebar Styling (Admin Panel) */
+.sidebar-wrapper {
+    background-color: var(--color-primary);
+    min-height: 100vh;
+}
+.sidebar-wrapper .nav-link {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: #a0aec0 !important;
+    transition: all 0.3s ease;
+}
+.sidebar-wrapper .nav-link:hover, 
+.sidebar-wrapper .nav-link.active {
+    color: #ffffff !important;
+}
+.sidebar-wrapper .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-left: 3px solid var(--color-gold);
+    border-radius: 0 4px 4px 0 !important;
+}
+
+/* Zoom Container (Product Details) */
+.zoom-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    background-color: #f7fafc;
+    border: 1px solid #edf2f7;
+    cursor: zoom-in;
+}
+.zoom-container img {
+    transition: transform 0.3s ease;
+    width: 100%;
+    height: auto;
+}
+.zoom-container:hover img {
+    transform: scale(1.5);
+}
+
+/* Custom Checkbox/Radio */
+.size-selector input[type="radio"],
+.color-selector input[type="radio"] {
+    display: none;
+}
+.size-selector label {
+    display: inline-block;
+    border: 1px solid #cbd5e0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    min-width: 48px;
+    text-align: center;
+}
+.size-selector input[type="radio"]:checked + label {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: white;
+}
+.color-selector label {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 0 0 2px white, 0 1px 4px rgba(0,0,0,0.1);
+}
+.color-selector input[type="radio"]:checked + label {
+    border-color: var(--color-primary);
+}
+
+/* Responsive Table */
+.table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Micro-animations */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
